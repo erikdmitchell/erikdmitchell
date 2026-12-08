@@ -1,0 +1,75 @@
+# Generates the GitHub Stats cards as static SVGs in profile/ so the README
+# doesn't depend on the (often rate-limited) public github-readme-stats
+# instance. Colors match erikmitchell.net (light + dark).
+
+name: Update README stats cards
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # Daily, 06:17 UTC.
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/readme-stats.yml
+
+concurrency:
+  group: readme-stats-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    env:
+      LIGHT: bg_color=ffffff&title_color=4353ff&icon_color=4353ff&text_color=0f172a&border_color=e4e7ec&border_radius=12
+      DARK: bg_color=0d1117&title_color=8b9bff&icon_color=8b9bff&text_color=e8eaf0&border_color=30363d&border_radius=12
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Stats (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&${{ env.LIGHT }}
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Stats (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&${{ env.DARK }}
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Top languages (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&${{ env.LIGHT }}
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Top languages (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&${{ env.DARK }}
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git commit -m "Update README stats cards" || exit 0
+          git push
