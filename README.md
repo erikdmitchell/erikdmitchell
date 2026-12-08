@@ -1,10 +1,14 @@
-[![Header](/icons/em-header.png "Header")](https://erikmitchell.net/)
+<a href="https://erikmitchell.net"><picture><source media="(prefers-color-scheme: dark)" srcset="./icons/em-logo-dark.svg"><img alt="<em/> Erik Mitchell" src="./icons/em-logo-light.svg" height="44"></picture></a>
 
-> Father, web developer, cyclist and all around rugged man.
+# Erik Mitchell
+
+**WordPress platform engineer:** PHP 8, REST APIs, TypeScript + React, typed, tested and shipped through CI.
+
+Father, cyclist and all around rugged man. More at **[erikmitchell.net](https://erikmitchell.net)**.
 
 ## &#128190; Technology
 
-![](https://img.shields.io/badge/Code-PHP-informational?style=flat&logo=php&logoColor=white&color=blue) ![](https://img.shields.io/badge/Code-JavaScript-informational?style=flat&logo=javascript&logoColor=white&color=brightgreen) ![](https://img.shields.io/badge/Code-TypeScript-informational?style=flat&logo=typescript&logoColor=white&color=blue) ![](https://img.shields.io/badge/Code-React-informational?style=flat&logo=react&logoColor=white&color=blue) ![](https://img.shields.io/badge/Code-Node.js-informational?style=flat&logo=nodedotjs&logoColor=white&color=brightgreen) ![](https://img.shields.io/badge/Code-Sass-informational?style=flat&logo=sass&logoColor=white&color=blue) ![](https://img.shields.io/badge/Code-WordPress-informational?style=flat&logo=wordpress&logoColor=white&color=success)
+![](https://img.shields.io/badge/Code-PHP-informational?style=flat&logo=php&logoColor=white&color=blue) ![](https://img.shields.io/badge/Code-TypeScript-informational?style=flat&logo=typescript&logoColor=white&color=blue) ![](https://img.shields.io/badge/Code-JavaScript-informational?style=flat&logo=javascript&logoColor=white&color=brightgreen) ![](https://img.shields.io/badge/Code-React-informational?style=flat&logo=react&logoColor=white&color=blue) ![](https://img.shields.io/badge/Code-WordPress-informational?style=flat&logo=wordpress&logoColor=white&color=success) ![](https://img.shields.io/badge/Code-Tailwind_CSS-informational?style=flat&logo=tailwindcss&logoColor=white&color=blue) ![](https://img.shields.io/badge/Code-Vite-informational?style=flat&logo=vite&logoColor=white&color=blue)
 
 ## &#x1f4c8; GitHub Stats
 
